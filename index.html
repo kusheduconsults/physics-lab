@@ -68,6 +68,8 @@ main.wrap{padding-block:24px 64px}
 .btn.on{background:var(--accent-soft);border-color:var(--accent)}
 .btn.sm{padding:6px 10px;font-size:.85rem}
 .btn:disabled{opacity:.45;cursor:not-allowed}
+a.btn{display:inline-block;text-decoration:none}
+.dl-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
 .btn:focus-visible,.tabs button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .row.end{align-items:flex-end}
@@ -200,6 +202,7 @@ table.book td.acts{display:flex;gap:6px;justify-content:flex-end}
     <span class="eyebrow">Paper 3 practice · works offline after first load</span>
     <h2>Do the practical yourself, step by step</h2>
     <p class="lede">Nothing is handed to you. You read the instruments, write the formula for each worked-out column, choose your graph scales, plot the points, draw the line, measure the slope, convert it to SI units and deduce the answer. Then your work is marked the way WAEC examiners mark it.</p>
+    <div class="dl-row dl-only"><a class="btn primary" href="https://github.com/kusheduconsults/physics-lab/releases/latest/download/kush-virtual-physics-lab.html" rel="noopener">Download for offline use</a><span class="hint">One small file (about 250 KB). Open it in any browser, with or without internet. Share it with WhatsApp or Bluetooth.</span></div>
   </div>
   <div class="flow" aria-label="Order of work in every practical">
     <span>Measure</span><i>→</i><span>Tabulate</span><i>→</i><span>Work out columns</span><i>→</i><span>Plot</span><i>→</i><span>Slope</span><i>→</i><span>Deduce</span><i>→</i><span>Precautions</span><i>→</i><span>Marks /21</span>
@@ -360,6 +363,7 @@ table.book td.acts{display:flex;gap:6px;justify-content:flex-end}
       <div class="row"><img class="logo" alt="Kush Virtual Physics Lab logo" width="56" height="56"><h3>Kush Virtual Physics Lab</h3></div>
       <p class="hint">WASSCE physics practicals for schools without a working physics laboratory. The experiments work offline, so you do not need internet. Practice experiments are written in WAEC style.</p>
       <p class="copy-line">© <span id="yr">2026</span> Kush_Educonsult. Free for non-commercial use under the <a href="https://creativecommons.org/licenses/by-nc/4.0/" target="_blank" rel="noopener">CC BY-NC 4.0</a> licence.</p>
+      <p class="dl-only"><a class="btn sm" href="https://github.com/kusheduconsults/physics-lab/releases/latest/download/kush-virtual-physics-lab.html" rel="noopener">Download for offline use</a></p>
     </div>
     <div class="col">
       <h3>Contact</h3>
@@ -2301,6 +2305,9 @@ $('#bookWipe').onclick=()=>{
   try{ localStorage.removeItem(BOOK_KEY); localStorage.removeItem(PIN_KEY); }catch(e){}
   delete btn.dataset.arm; btn.textContent='Forgot PIN? Erase the result book'; bookOpen=false; renderBookGate(); msg($('#bookMsg'),'The result book and PIN were erased.','good');
 };
+
+/* hide download buttons when already running from a downloaded copy */
+if(location.protocol==='file:') document.querySelectorAll('.dl-only').forEach(e=>e.hidden=true);
 
 /* ============================== footer: contact and feedback ============================== */
 $('#yr').textContent=new Date().getFullYear();
